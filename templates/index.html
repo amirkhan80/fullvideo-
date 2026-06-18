@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FullVideo – Premium HD Streaming</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="logo">
+      <span class="logo-full">Full</span><span class="logo-video">Video</span>
+      <span class="logo-badge">HD</span>
+    </div>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Movies</a>
+      <a href="#">Series</a>
+      <a href="#">Sports</a>
+    </div>
+    <button class="nav-cta" onclick="showSubscribeModal()">
+      🔑 Subscribe ₹100
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-content">
+    <span class="hero-badge">🔥 India's #1 Free Video Platform</span>
+    <h1 class="hero-title">
+      Watch <span class="gradient-text">Full HD Videos</span><br/>
+      Unlimited Entertainment
+    </h1>
+    <p class="hero-sub">Movies • Web Series • Music • Comedy • Sports — Sirf <strong>₹100</strong> mein unlimited access!</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">500+</span><span class="stat-lbl">Videos</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-num">HD</span><span class="stat-lbl">Quality</span></div>
+      <div class="stat-div"></div>
+      <div class="stat"><span class="stat-num">₹100</span><span class="stat-lbl">Only</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="play-ring">
+      <div class="play-icon">▶</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY TABS -->
+<div class="categories">
+  <button class="cat-btn active" onclick="filterCat(this,'All')">All</button>
+  <button class="cat-btn" onclick="filterCat(this,'Movies')">🎬 Movies</button>
+  <button class="cat-btn" onclick="filterCat(this,'Series')">📺 Series</button>
+  <button class="cat-btn" onclick="filterCat(this,'Music')">🎵 Music</button>
+  <button class="cat-btn" onclick="filterCat(this,'Sports')">⚽ Sports</button>
+  <button class="cat-btn" onclick="filterCat(this,'Comedy')">😂 Comedy</button>
+</div>
+
+<!-- VIDEO GRID -->
+<main class="video-section">
+  <div class="section-header">
+    <h2>🎯 Trending Videos</h2>
+    <span class="live-badge">● LIVE</span>
+  </div>
+  <div class="video-grid" id="videoGrid">
+    {% for video in videos %}
+    <div class="video-card" data-category="{{ video.category }}" data-id="{{ video.id }}" data-title="{{ video.title }}" onclick="openSub(this)">
+      <div class="thumb-wrap">
+        <img src="{{ video.thumbnail }}" alt="{{ video.title }}" loading="lazy"/>
+        <div class="thumb-overlay">
+          <div class="play-btn-card">▶</div>
+          <span class="lock-badge">🔒 Subscribe to Watch</span>
+        </div>
+        <span class="duration-tag">{{ video.duration }}</span>
+        <span class="cat-tag">{{ video.category }}</span>
+      </div>
+      <div class="card-info">
+        <h3 class="card-title">{{ video.title }}</h3>
+        <div class="card-meta">
+          <span class="views">👁 {{ video.views }}</span>
+          <span class="rating">⭐ {{ video.rating }}</span>
+        </div>
+        <button class="watch-btn" onclick="openSub(this.closest('.video-card')); event.stopPropagation()">
+          Watch Now
+        </button>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</main>
+
+<!-- FEATURES -->
+<section class="features">
+  <h2 class="features-title">Why Choose <span class="gradient-text">FullVideo</span>?</h2>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">📱</div>
+      <h3>Mobile Friendly</h3>
+      <p>Kisi bhi device pe smoothly chale — phone, tablet, laptop</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔐</div>
+      <h3>Secure Payment</h3>
+      <p>100% safe UPI & QR Code payment — instant access</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎥</div>
+      <h3>Full HD Quality</h3>
+      <p>1080p HD videos — crystal clear picture quality</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3>Instant Unlock</h3>
+      <p>Pay karo aur turant hi sara content unlock ho jata hai</p>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIPTION MODAL -->
+<div class="modal-overlay" id="subModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-header">
+      <div class="lock-anim">🔒</div>
+      <h2>Premium Content</h2>
+      <p id="modalVideoTitle">Yeh video sirf subscribers ke liye hai</p>
+    </div>
+    <div class="price-card">
+      <div class="price-amount">₹100</div>
+      <div class="price-period">Lifetime Access</div>
+      <ul class="price-features">
+        <li>✅ 500+ Full HD Videos</li>
+        <li>✅ Movies, Series, Music, Sports</li>
+        <li>✅ Mobile & Desktop</li>
+        <li>✅ No Ads</li>
+        <li>✅ Instant Unlock</li>
+      </ul>
+    </div>
+    <div class="qr-section">
+      <p class="qr-label">📲 Scan & Pay ₹100</p>
+      <div class="qr-placeholder">
+        <img src="{{ url_for('static', filename='images/qr-box.jpeg') }}"
+             alt="Pay ₹100"
+             style="width:200px;height:200px;border-radius:16px;object-fit:cover;display:block;margin:0 auto;box-shadow:0 4px 20px rgba(0,0,0,0.5);"/>
+      </div>
+      <p class="qr-box-upi">UPI / PhonePe / GPay / Paytm</p>
+    </div>
+    <div class="modal-footer">
+      <button class="paid-btn" onclick="window.location.href='/payment-success'">
+        ✅ Maine Pay Kar Diya
+      </button>
+      <p class="secure-note">🔐 100% Secure Payment</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <span class="logo-full">Full</span><span class="logo-video">Video</span>
+    </div>
+    <p>© 2024 FullVideo. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

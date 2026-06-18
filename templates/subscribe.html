@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Subscribe – FullVideo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body class="sub-page">
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="/" class="logo">
+      <span class="logo-full">Full</span><span class="logo-video">Video</span>
+      <span class="logo-badge">HD</span>
+    </a>
+  </div>
+</nav>
+
+<div class="sub-page-wrap">
+  <div class="sub-card">
+    <div class="lock-anim big">🔒</div>
+    <h1>Premium Access Required</h1>
+    {% if video %}
+    <p class="sub-video-name">"{{ video.title }}"</p>
+    {% endif %}
+    <p class="sub-desc">Yeh video dekhne ke liye ₹100 ka subscription lena hoga</p>
+
+    <div class="price-banner">
+      <span>Sirf</span>
+      <strong>₹100</strong>
+      <span>mein Lifetime Access</span>
+    </div>
+
+    <div class="qr-big-section">
+      <h3>📲 Scan & Pay Now</h3>
+      <!-- APNA QR CODE IMAGE YAHAN LAGAO -->
+      <div class="qr-box">
+        <span class="qr-icon-big">📷</span>
+        <p>Apna QR Code Scanner</p>
+        <small>is jagah apna UPI QR code image lagao</small>
+      </div>
+      <div class="upi-options">
+        <span>✅ PhonePe</span>
+        <span>✅ Google Pay</span>
+        <span>✅ Paytm</span>
+        <span>✅ UPI</span>
+      </div>
+    </div>
+
+    <a href="/payment-success" class="paid-btn-full">
+      ✅ Maine Pay Kar Diya – Unlock Karo
+    </a>
+    <a href="/" class="back-link">← Wapas Jao</a>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
